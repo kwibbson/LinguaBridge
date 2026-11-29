@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8fafc">
+  <meta name="description" content="LinguaBridge — онлайн-школа языков с живым сообществом. От «не понимаю» до «свободно говорю».">
+  <title>LinguaBridge — твой мост к свободному общению</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1e293b',
+            navy: '#312e81',
+            orange: '#f97316',
+            paper: '#f8fafc',
+            lilac: '#ede9fe'
+          },
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            display: ['Manrope', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 18px 55px rgba(30, 41, 59, .08)',
+            card: '0 8px 26px rgba(30, 41, 59, .06)'
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root { color-scheme: light; scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Manrope', sans-serif; }
+    .dot-grid {
+      background-image: radial-gradient(rgba(99, 102, 241, .14) 1px, transparent 1px);
+      background-size: 19px 19px;
+    }
+    .tab-button[aria-selected="true"] { color: #312e81; background: white; box-shadow: 0 2px 12px rgba(30, 41, 59, .09); }
+    .dash-line { background-image: linear-gradient(to right, #c7d2fe 50%, transparent 50%); background-size: 10px 2px; background-repeat: repeat-x; }
+    .modal-open { overflow: hidden; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink antialiased">
+  <header class="sticky top-0 z-40 border-b border-slate-200/70 bg-paper/90 backdrop-blur-xl">
+    <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-8">
+      <a href="#home" class="flex items-center gap-2.5" aria-label="LinguaBridge — на главную">
+        <span class="grid h-10 w-10 place-items-center rounded-2xl bg-navy text-white"><i data-lucide="audio-lines" class="h-5 w-5"></i></span>
+        <span class="font-display text-lg font-extrabold tracking-tight">Lingua<span class="text-navy">Bridge</span><span class="ml-1 align-top text-orange">.</span></span>
+      </a>
+      <nav class="hidden items-center gap-7 text-[13px] font-semibold text-slate-600 xl:flex" aria-label="Основная навигация">
+        <a class="transition hover:text-navy" href="#languages">Языки и треки</a>
+        <a class="transition hover:text-navy" href="#how">Как устроена школа</a>
+        <a class="transition hover:text-navy" href="#pricing">Тарифы</a>
+        <a class="transition hover:text-navy" href="#demo">Демо кабинета</a>
+        <a class="transition hover:text-navy" href="#partners">Для компаний и вузов</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="#telegram" data-telegram class="hidden h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-600 transition hover:border-navy hover:text-navy sm:flex" aria-label="Открытый Telegram-канал">
+          <i data-lucide="send" class="h-[18px] w-[18px]"></i>
+        </a>
+        <button data-open-modal data-plan="Пробный урок" class="rounded-full bg-orange px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-orange/20 transition hover:-translate-y-0.5 hover:bg-orange-600">Пробный урок</button>
+        <button id="menuToggle" class="grid h-10 w-10 place-items-center rounded-full border border-slate-200 xl:hidden" aria-label="Открыть меню" aria-expanded="false"><i data-lucide="menu" class="h-5 w-5"></i></button>
+      </div>
+    </div>
+    <nav id="mobileMenu" class="hidden border-t border-slate-200 bg-white px-5 py-4 xl:hidden" aria-label="Мобильная навигация">
+      <div class="mx-auto grid max-w-7xl gap-3 text-sm font-semibold text-slate-600">
+        <a href="#languages">Языки и треки</a><a href="#how">Как устроена школа</a><a href="#pricing">Тарифы</a><a href="#demo">Демо кабинета</a><a href="#partners">Для компаний и вузов</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="relative overflow-hidden">
+      <div class="pointer-events-none absolute -right-36 -top-32 h-[540px] w-[540px] rounded-full bg-violet-200/50 blur-3xl"></div>
+      <div class="pointer-events-none absolute -left-40 bottom-0 h-80 w-80 rounded-full bg-orange-100/70 blur-3xl"></div>
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-16 md:pt-24 lg:grid-cols-[1.05fr_.95fr] lg:gap-16 lg:px-8 lg:pb-28">
+        <div class="relative z-10">
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white/80 px-3.5 py-2 text-xs font-bold text-navy shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span> Язык — это связь, а не зубрёжка
+          </div>
+          <h1 class="max-w-3xl font-display text-[2.65rem] font-extrabold leading-[1.12] tracking-[-.045em] text-ink sm:text-5xl lg:text-[3.55rem]">
+            LinguaBridge — твой мост между <span class="text-navy">«не понимаю»</span> и <span class="relative inline-block text-orange">«свободно говорю»<svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 280 12" fill="none" aria-hidden="true"><path d="M3 8C78 2 185 2 277 7" stroke="#FDBA74" stroke-width="5" stroke-linecap="round"/></svg></span>
+          </h1>
+          <p class="mt-7 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">Онлайн-школа языков с живым сообществом в Telegram. Учим общаться, понимать культурный код и решать карьерные задачи в мини-группах по 4–6 человек.</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <button data-open-modal data-plan="Марафон" class="inline-flex items-center justify-center gap-2 rounded-full bg-orange px-6 py-3.5 font-bold text-white shadow-lg shadow-orange/20 transition hover:-translate-y-0.5 hover:bg-orange-600">Попробовать марафон за 990 ₽ <i data-lucide="arrow-up-right" class="h-4 w-4"></i></button>
+            <a href="#telegram" data-telegram class="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white/70 px-6 py-3.5 font-bold text-ink transition hover:border-navy hover:text-navy"><i data-lucide="send" class="h-4 w-4"></i> Читать наш Telegram-канал</a>
+          </div>
+          <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-500">
+            <span class="flex items-center gap-2"><i data-lucide="users-round" class="h-4 w-4 text-navy"></i> Группы 4–6 человек</span>
+            <span class="flex items-center gap-2"><i data-lucide="globe-2" class="h-4 w-4 text-navy"></i> 4 языка, один мост</span>
+          </div>
+        </div>
+        <div class="relative mx-auto w-full max-w-[530px]">
+          <div class="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-violet-200 via-transparent to-orange-100 opacity-70 blur-xl"></div>
+          <div class="dot-grid relative rounded-[2rem] border border-white bg-white/75 p-4 shadow-soft sm:p-6">
+            <div class="flex items-center justify-between px-1 pb-4">
+              <div><p class="text-xs font-bold uppercase tracking-[.18em] text-slate-400">Культурная минутка</p><p class="mt-1 font-display text-sm font-bold">Вокруг света за 60 секунд</p></div>
+              <span class="rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700">Урок #04</span>
+            </div>
+            <div class="overflow-hidden rounded-2xl bg-navy p-5 text-white sm:p-6">
+              <div class="flex items-start justify-between gap-4">
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/10"><i data-lucide="flower-2" class="h-5 w-5 text-orange-300"></i></span>
+                <span class="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-violet-100">Китай • культура</span>
+              </div>
+              <h2 class="mt-5 font-display text-xl font-bold leading-snug sm:text-2xl">Почему в Китае не принято дарить белые цветы?</h2>
+              <p class="mt-2 text-sm leading-6 text-indigo-100/80">Проверь интуицию — и узнай, как цвет может менять смысл.</p>
+              <div id="pollChoices" class="mt-5 grid gap-2">
+                <button data-poll="праздник" class="poll-choice rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-left text-sm font-semibold transition hover:border-white/50 hover:bg-white/10">Это цвет траура и прощания</button>
+                <button data-poll="удача" class="poll-choice rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-left text-sm font-semibold transition hover:border-white/50 hover:bg-white/10">Они символизируют неудачу в бизнесе</button>
+              </div>
+              <p id="pollResult" class="mt-3 hidden rounded-xl bg-emerald-400/15 px-4 py-3 text-sm leading-5 text-emerald-100" role="status"></p>
+            </div>
+            <button id="audioButton" class="mt-4 flex w-full items-center gap-3 rounded-2xl border border-slate-100 bg-white px-4 py-3 text-left transition hover:border-violet-200">
+              <span id="audioIcon" class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-orange text-white"><i data-lucide="play" class="h-4 w-4 fill-current"></i></span>
+              <span class="min-w-0 flex-1"><span class="block text-sm font-bold">Аудио-урок для пробежки</span><span id="audioStatus" class="block text-xs text-slate-500">Английский • 08:32</span></span>
+              <span class="flex h-7 items-end gap-1" aria-hidden="true"><i class="h-3 w-1 rounded bg-violet-200"></i><i class="h-5 w-1 rounded bg-violet-300"></i><i class="h-4 w-1 rounded bg-orange"></i><i class="h-6 w-1 rounded bg-violet-300"></i><i class="h-3 w-1 rounded bg-violet-200"></i></span>
+            </button>
+          </div>
+          <div class="absolute -left-7 top-16 hidden rounded-2xl border border-white bg-white px-4 py-3 shadow-card sm:block"><div class="flex items-center gap-2"><span class="grid h-8 w-8 place-items-center rounded-xl bg-orange-50 text-orange"><i data-lucide="message-circle-heart" class="h-4 w-4"></i></span><span><b class="block text-xs">Живая практика</b><small class="text-[10px] text-slate-500">с первого занятия</small></span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="languages" class="bg-white py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="text-xs font-extrabold uppercase tracking-[.2em] text-orange">Выбирай свой маршрут</p>
+          <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Языки и карьерные треки</h2>
+          <p class="mt-4 text-slate-600">Не подстраиваем тебя под учебник — строим программу вокруг твоих целей.</p>
+        </div>
+        <div class="mx-auto mt-8 flex max-w-fit flex-wrap justify-center gap-1 rounded-full bg-slate-100 p-1.5" role="tablist" aria-label="Выбор языка">
+          <button class="tab-button rounded-full px-4 py-2.5 text-sm font-bold text-slate-500 transition sm:px-5" id="tab-zh" role="tab" aria-selected="true" aria-controls="languagePanel" data-language="zh">Китайский</button>
+          <button class="tab-button rounded-full px-4 py-2.5 text-sm font-bold text-slate-500 transition sm:px-5" id="tab-en" role="tab" aria-selected="false" aria-controls="languagePanel" data-language="en">Английский</button>
+          <button class="tab-button rounded-full px-4 py-2.5 text-sm font-bold text-slate-500 transition sm:px-5" id="tab-ar" role="tab" aria-selected="false" aria-controls="languagePanel" data-language="ar">Арабский</button>
+          <button class="tab-button rounded-full px-4 py-2.5 text-sm font-bold text-slate-500 transition sm:px-5" id="tab-ru" role="tab" aria-selected="false" aria-controls="languagePanel" data-language="ru">РКИ</button>
+        </div>
+        <div id="languagePanel" class="mt-7" role="tabpanel" aria-labelledby="tab-zh" tabindex="0">
+          <div class="grid gap-6 rounded-[2rem] border border-slate-100 bg-paper p-6 sm:p-9 lg:grid-cols-[1fr_.85fr] lg:items-center">
+            <div>
+              <div class="flex items-center gap-3"><span id="languageEmoji" class="grid h-12 w-12 place-items-center rounded-2xl bg-red-50 text-2xl">中</span><div><h3 id="languageTitle" class="font-display text-2xl font-extrabold">Китайский язык</h3><p id="languageSub" class="mt-1 text-sm text-slate-500">Заговори увереннее — и читай между строк.</p></div></div>
+              <div id="languageTags" class="mt-7 flex flex-wrap gap-2"></div>
+              <button data-open-modal data-plan="Мини-группа" class="mt-8 inline-flex items-center gap-2 font-bold text-navy transition hover:gap-3">Подобрать свою группу <i data-lucide="arrow-right" class="h-4 w-4"></i></button>
+            </div>
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-900 via-navy to-violet-700 p-7 text-white sm:p-8">
+              <div class="absolute -right-10 -top-12 h-44 w-44 rounded-full border-[28px] border-white/5"></div>
+              <span class="relative inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold"><i data-lucide="sparkles" class="h-3.5 w-3.5 text-orange-300"></i> Практика с контекстом</span>
+              <p id="languageQuote" class="relative mt-6 font-display text-xl font-bold leading-relaxed">Учимся не только сказать «你好», но и понимать, когда эта фраза уместна.</p>
+              <p id="languageFoot" class="relative mt-5 text-sm text-indigo-100/70">Мини-группы • HSK • культура и контекст</p>
+              <div class="relative mt-8 flex -space-x-2"><span class="grid h-9 w-9 place-items-center rounded-full border-2 border-navy bg-orange-200 text-xs font-bold text-ink">А</span><span class="grid h-9 w-9 place-items-center rounded-full border-2 border-navy bg-sky-200 text-xs font-bold text-ink">М</span><span class="grid h-9 w-9 place-items-center rounded-full border-2 border-navy bg-violet-200 text-xs font-bold text-ink">И</span><span class="ml-3 self-center text-xs text-indigo-100/80">Уже учатся вместе</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          <div class="flex items-center gap-3 rounded-2xl border border-orange-100 bg-orange-50/70 p-4"><span class="grid h-10 w-10 place-items-center rounded-xl bg-white text-orange"><i data-lucide="plane" class="h-5 w-5"></i></span><div><p class="font-bold">Интенсив для путешественников</p><p class="mt-0.5 text-xs text-slate-500">Полезные фразы для поездки без стресса</p></div></div>
+          <div class="flex items-center gap-3 rounded-2xl border border-violet-100 bg-violet-50/70 p-4"><span class="grid h-10 w-10 place-items-center rounded-xl bg-white text-navy"><i data-lucide="headphones" class="h-5 w-5"></i></span><div><p class="font-bold">Аудио-уроки для пробежки</p><p class="mt-0.5 text-xs text-slate-500">Короткая практика, которая впишется в день</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div><p class="text-xs font-extrabold uppercase tracking-[.2em] text-orange">От первого касания до результата</p><h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Школа — больше, чем урок</h2></div>
+          <p class="max-w-md text-sm leading-6 text-slate-600">У каждого шага своя роль: знакомство, быстрый результат, системное обучение и поддержка сообщества.</p>
+        </div>
+        <div class="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <article class="relative rounded-3xl border border-slate-100 bg-white p-6 shadow-card">
+            <div class="mb-6 flex items-center justify-between"><span class="grid h-12 w-12 place-items-center rounded-2xl bg-violet-100 text-navy"><i data-lucide="send" class="h-5 w-5"></i></span><span class="text-xs font-bold text-slate-400">ШАГ 01</span></div>
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-600">Бесплатно</p><h3 class="mt-2 font-display text-lg font-extrabold">Открытый Telegram-канал</h3><p class="mt-3 text-sm leading-6 text-slate-500">Мини-уроки, разборы ошибок, культурные факты и честные истории учеников — польза каждый день.</p>
+            <a href="#telegram" data-telegram class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-navy">Заглянуть в канал <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
+          </article>
+          <article class="relative rounded-3xl border border-slate-100 bg-white p-6 shadow-card">
+            <div class="mb-6 flex items-center justify-between"><span class="grid h-12 w-12 place-items-center rounded-2xl bg-orange-100 text-orange"><i data-lucide="footprints" class="h-5 w-5"></i></span><span class="text-xs font-bold text-slate-400">ШАГ 02</span></div>
+            <p class="text-xs font-bold uppercase tracking-wider text-orange">От 990 ₽</p><h3 class="mt-2 font-display text-lg font-extrabold">Марафон или пробный урок</h3><p class="mt-3 text-sm leading-6 text-slate-500">Тест-драйв формата на 7–14 дней. Поймай темп и почувствуй первый результат до большого пути.</p>
+            <button data-open-modal data-plan="Марафон" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-navy">Выбрать старт <i data-lucide="arrow-right" class="h-4 w-4"></i></button>
+          </article>
+          <article class="relative rounded-3xl border border-slate-100 bg-white p-6 shadow-card">
+            <div class="mb-6 flex items-center justify-between"><span class="grid h-12 w-12 place-items-center rounded-2xl bg-sky-100 text-sky-700"><i data-lucide="video" class="h-5 w-5"></i></span><span class="text-xs font-bold text-slate-400">ШАГ 03</span></div>
+            <p class="text-xs font-bold uppercase tracking-wider text-sky-700">Zoom / Telegram-видео</p><h3 class="mt-2 font-display text-lg font-extrabold">Основное обучение</h3><p class="mt-3 text-sm leading-6 text-slate-500">Мини-группы 4–6 человек или индивидуальный темп. В фокусе — говорить и применять язык.</p>
+            <a href="#pricing" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-navy">Сравнить форматы <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+          </article>
+          <article class="relative rounded-3xl border border-slate-100 bg-white p-6 shadow-card">
+            <div class="mb-6 flex items-center justify-between"><span class="grid h-12 w-12 place-items-center rounded-2xl bg-rose-100 text-rose-600"><i data-lucide="heart-handshake" class="h-5 w-5"></i></span><span class="text-xs font-bold text-slate-400">ШАГ 04</span></div>
+            <p class="text-xs font-bold uppercase tracking-wider text-rose-600">Всегда рядом</p><h3 class="mt-2 font-display text-lg font-extrabold">Закрытое сообщество</h3><p class="mt-3 text-sm leading-6 text-slate-500">Проверка домашек, вопросы преподавателю, разговорные клубы и поддержка «своих».</p>
+            <a href="#demo" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-navy">Посмотреть кабинет <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="overflow-hidden bg-navy py-20 text-white sm:py-24">
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-[.8fr_1.2fr] lg:px-8">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-[.2em] text-orange-300">Почувствуй формат</p>
+          <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Твой личный кабинет</h2>
+          <p class="mt-5 max-w-lg leading-7 text-indigo-100/75">Всё, что помогает держать ритм: понятный план, ближайшие встречи и AI-помощник, который замечает твой прогресс.</p>
+          <div class="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Разделы личного кабинета">
+            <button data-dash="schedule" class="dash-tab rounded-full bg-white px-4 py-2 text-sm font-bold text-navy" aria-selected="true">Расписание</button>
+            <button data-dash="progress" class="dash-tab rounded-full bg-white/10 px-4 py-2 text-sm font-bold text-white/75 transition hover:bg-white/20" aria-selected="false">Мой прогресс</button>
+            <button data-dash="assistant" class="dash-tab rounded-full bg-white/10 px-4 py-2 text-sm font-bold text-white/75 transition hover:bg-white/20" aria-selected="false">AI-помощник</button>
+          </div>
+          <p class="mt-7 flex items-center gap-2 text-xs text-indigo-100/60"><i data-lucide="mouse-pointer-2" class="h-4 w-4"></i> Это интерактивный макет — выбери раздел</p>
+        </div>
+        <div class="relative">
+          <div class="absolute -inset-8 rounded-[3rem] bg-violet-500/20 blur-3xl"></div>
+          <div class="relative rounded-[1.75rem] border border-white/15 bg-white p-4 text-ink shadow-2xl sm:p-6">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div class="flex items-center gap-2.5"><span class="grid h-9 w-9 place-items-center rounded-xl bg-navy text-white"><i data-lucide="audio-lines" class="h-4 w-4"></i></span><div><p class="font-display text-sm font-extrabold">Мой кабинет</p><p class="text-[11px] text-slate-400">Привет, Аня 👋</p></div></div>
+              <button class="grid h-9 w-9 place-items-center rounded-full bg-slate-50 text-slate-500" aria-label="Уведомления"><i data-lucide="bell" class="h-4 w-4"></i></button>
+            </div>
+            <div id="dashboardContent" class="min-h-[320px] pt-5"></div>
+          </div>
+          <div class="absolute -bottom-5 -left-5 hidden items-center gap-2 rounded-2xl bg-white px-4 py-3 shadow-card sm:flex"><span class="grid h-9 w-9 place-items-center rounded-xl bg-orange-100 text-orange"><i data-lucide="flame" class="h-4 w-4"></i></span><span><b class="block text-xs">7 дней подряд!</b><small class="text-[10px] text-slate-500">Твой ритм — твоя сила</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="bg-white py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center"><p class="text-xs font-extrabold uppercase tracking-[.2em] text-orange">Инвестиция в себя</p><h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Сколько стоит обучение</h2><p class="mt-4 text-slate-600">Начни с комфортного формата и расти в своём темпе. Без скрытых условий.</p></div>
+        <div class="mt-12 grid gap-5 lg:grid-cols-3">
+          <article class="flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-card sm:p-7">
+            <div class="flex items-center justify-between"><span class="rounded-full bg-orange-50 px-3 py-1.5 text-xs font-bold text-orange">Попробовать</span><i data-lucide="rocket" class="h-5 w-5 text-orange"></i></div>
+            <h3 class="mt-5 font-display text-xl font-extrabold">Марафон</h3><p class="mt-1 text-sm text-slate-500">7–14 дней • быстрый старт</p>
+            <p class="mt-5 font-display text-4xl font-extrabold tracking-tight">990 <span class="text-base font-bold text-slate-500">₽</span></p>
+            <p class="mt-4 min-h-12 text-sm leading-6 text-slate-600">Идеальный старт, чтобы попробовать формат и получить первый результат.</p>
+            <ul class="mt-5 space-y-3 text-sm text-slate-600"><li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 shrink-0 text-emerald-500"></i>Мини-уроки и практика в чате</li><li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 shrink-0 text-emerald-500"></i>Обратная связь от куратора</li></ul>
+            <button data-open-modal data-plan="Марафон" class="mt-7 w-full rounded-full border border-slate-300 px-5 py-3 font-bold transition hover:border-navy hover:bg-violet-50">Начать марафон</button>
+          </article>
+          <article class="relative flex flex-col rounded-3xl border-2 border-navy bg-white p-6 shadow-soft sm:p-7">
+            <span class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-orange px-4 py-1.5 text-xs font-extrabold text-white shadow-md">ПОПУЛЯРНЫЙ ВЫБОР</span>
+            <div class="flex items-center justify-between"><span class="rounded-full bg-violet-100 px-3 py-1.5 text-xs font-bold text-navy">Учиться вместе</span><i data-lucide="users-round" class="h-5 w-5 text-navy"></i></div>
+            <h3 class="mt-5 font-display text-xl font-extrabold">Мини-группа</h3><p class="mt-1 text-sm text-slate-500">4–6 человек • в команде</p>
+            <p class="mt-5 font-display text-4xl font-extrabold tracking-tight">4 000 <span class="text-base font-bold text-slate-500">₽ / мес.</span></p>
+            <p class="mt-4 min-h-12 text-sm leading-6 text-slate-600">Системное обучение в компании единомышленников и с живой практикой.</p>
+            <ul class="mt-5 space-y-3 text-sm text-slate-600"><li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 shrink-0 text-emerald-500"></i>Занятия в Zoom / Telegram-видео</li><li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 shrink-0 text-emerald-500"></i>Закрытый чат и проверка ДЗ</li><li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 shrink-0 text-emerald-500"></i>Вечерние разговорные клубы</li></ul>
+            <button data-open-modal data-plan="Мини-группа" class="mt-7 w-full rounded-full bg-navy px-5 py-3 font-bold text-white transition hover:bg-indigo-900">Записаться в группу</button>
+          </article>
+          <article class="flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-card sm:p-7">
+            <div class="flex items-center justify-between"><span class="rounded-full bg-sky-50 px-3 py-1.5 text-xs font-bold text-sky-700">Персональный план</span><i data-lucide="user-round" class="h-5 w-5 text-sky-700"></i></div>
+            <h3 class="mt-5 font-display text-xl font-extrabold">Индивидуально</h3><p class="mt-1 text-sm text-slate-500">1-на-1 • гибкий график</p>
+            <p class="mt-5 font-display text-4xl font-extrabold tracking-tight">8 000 <span class="text-base font-bold text-slate-500">₽ / мес.</span></p>
+            <p class="mt-4 min-h-12 text-sm leading-6 text-slate-600">Персональная программа для переезда, экзамена HSK / IELTS или работы.</p>
+            <ul class="mt-5 space-y-3 text-sm text-slate-600"><li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 shrink-0 text-emerald-500"></i>Гибкий график с преподавателем</li><li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 shrink-0 text-emerald-500"></i>Карьерный трек под твою цель</li><li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 shrink-0 text-emerald-500"></i>Доступ в разговорные клубы</li></ul>
+            <button data-open-modal data-plan="Индивидуально" class="mt-7 w-full rounded-full border border-slate-300 px-5 py-3 font-bold transition hover:border-navy hover:bg-violet-50">Обсудить формат</button>
+          </article>
+        </div>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <div class="flex items-center gap-4 rounded-2xl bg-violet-50 p-5"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-navy"><i data-lucide="messages-square" class="h-5 w-5"></i></span><div><p class="font-bold">Разговорные клубы по подписке</p><p class="mt-1 text-sm text-slate-500">Отдельный доступ к вечерней языковой практике.</p></div></div>
+          <div class="flex items-center gap-4 rounded-2xl bg-orange-50 p-5"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-orange"><i data-lucide="gift" class="h-5 w-5"></i></span><div><p class="font-bold">Приведи друга — скидка обоим</p><p class="mt-1 text-sm text-slate-500">Учиться веселее вместе, а платить — приятнее.</p></div></div>
+        </div>
+
+        <div class="mt-12 rounded-3xl border border-slate-100 bg-paper p-6 sm:p-8">
+          <div class="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+            <div><p class="text-xs font-extrabold uppercase tracking-[.18em] text-navy">Планируй комфортно</p><h3 class="mt-2 font-display text-2xl font-extrabold">Калькулятор обучения</h3><p class="mt-2 text-sm leading-6 text-slate-500">Подбери формат и срок — сразу увидишь общую стоимость.</p></div>
+            <div class="grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+              <label class="block text-xs font-bold text-slate-600">Формат<select id="calcPlan" class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-semibold text-ink outline-none focus:border-navy"><option value="990">Марафон — 990 ₽</option><option value="4000" selected>Мини-группа — 4 000 ₽ / мес.</option><option value="8000">Индивидуально — 8 000 ₽ / мес.</option></select></label>
+              <label class="block text-xs font-bold text-slate-600">Срок<select id="calcMonths" class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-semibold text-ink outline-none focus:border-navy"><option value="1">1 месяц</option><option value="3" selected>3 месяца</option><option value="6">6 месяцев</option></select></label>
+              <div class="rounded-xl bg-white px-4 py-2.5 sm:min-w-36"><span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Итого</span><strong id="calcTotal" class="font-display text-xl font-extrabold text-navy">12 000 ₽</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="partners" class="py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-900 via-navy to-indigo-800 p-7 text-white sm:p-11">
+          <div class="absolute -right-20 -top-32 h-96 w-96 rounded-full border-[60px] border-white/5"></div>
+          <div class="relative grid gap-9 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
+            <div><p class="text-xs font-extrabold uppercase tracking-[.2em] text-orange-300">Партнёрам и командам</p><h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Где ещё мы работаем</h2><p class="mt-4 max-w-md leading-7 text-indigo-100/75">Создаём языковые программы, которые помогают людям и командам свободно чувствовать себя в новой среде.</p><button data-open-modal data-plan="B2B" class="mt-7 inline-flex items-center gap-2 rounded-full bg-orange px-5 py-3 font-bold text-white transition hover:bg-orange-600">Оставить заявку для компании <i data-lucide="arrow-up-right" class="h-4 w-4"></i></button></div>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <article class="rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur-sm"><span class="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-orange-200"><i data-lucide="briefcase-business" class="h-5 w-5"></i></span><h3 class="mt-5 font-display text-lg font-extrabold">Корпоративное обучение</h3><p class="mt-2 text-sm leading-6 text-indigo-100/75">Английский и китайский для сотрудников: программа под задачи, удобный график и отчётность по прогрессу.</p></article>
+              <article class="rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur-sm"><span class="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-orange-200"><i data-lucide="landmark" class="h-5 w-5"></i></span><h3 class="mt-5 font-display text-lg font-extrabold">Вузы и общежития</h3><p class="mt-2 text-sm leading-6 text-indigo-100/75">РКИ-программы для иностранных студентов — от адаптации до уверенного общения в учёбе и городе.</p></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="telegram" class="border-t border-slate-200 bg-white">
+    <div class="mx-auto grid max-w-7xl gap-10 px-5 py-12 md:grid-cols-[1fr_1.3fr] lg:px-8">
+      <div><a href="#home" class="inline-flex items-center gap-2.5"><span class="grid h-9 w-9 place-items-center rounded-xl bg-navy text-white"><i data-lucide="audio-lines" class="h-4 w-4"></i></span><span class="font-display font-extrabold">Lingua<span class="text-navy">Bridge</span><span class="text-orange">.</span></span></a><p class="mt-4 max-w-sm text-sm leading-6 text-slate-500">Языковой мост между тобой и миром. Учись общаться — где бы ты ни был.</p></div>
+      <div class="grid gap-8 sm:grid-cols-3">
+        <div><p class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Исследуй</p><a href="#languages" class="mt-3 block text-sm font-semibold text-slate-600 hover:text-navy">Языки и треки</a><a href="#how" class="mt-2 block text-sm font-semibold text-slate-600 hover:text-navy">Как устроена школа</a><a href="#pricing" class="mt-2 block text-sm font-semibold text-slate-600 hover:text-navy">Тарифы</a></div>
+        <div><p class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Наши каналы</p><a href="#telegram" data-telegram class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-navy"><i data-lucide="send" class="h-4 w-4"></i>Открытый Telegram-канал</a><a href="#telegram" data-telegram class="mt-2 flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-navy"><i data-lucide="heart-handshake" class="h-4 w-4"></i>Служба заботы в Telegram</a></div>
+        <div><p class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Связаться</p><button data-open-modal data-plan="Пробный урок" class="mt-3 text-sm font-semibold text-slate-600 hover:text-navy">Записаться на пробный урок</button><p class="mt-2 text-sm text-slate-500">Сайт LinguaBridge</p></div>
+      </div>
+    </div>
+    <div class="border-t border-slate-100"><div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between lg:px-8"><span>© 2025 LinguaBridge. Учим говорить на одном языке с миром.</span><span>Онлайн-школа • Язык объединяет</span></div></div>
+  </footer>
+
+  <div id="leadModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/55 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-[1.75rem] bg-white p-6 shadow-2xl sm:p-8">
+      <button id="closeModal" class="absolute right-5 top-5 grid h-9 w-9 place-items-center rounded-full bg-slate-100 text-slate-500 transition hover:bg-slate-200" aria-label="Закрыть окно"><i data-lucide="x" class="h-4 w-4"></i></button>
+      <div id="formView">
+        <span class="grid h-12 w-12 place-items-center rounded-2xl bg-orange-100 text-orange"><i data-lucide="message-circle-heart" class="h-5 w-5"></i></span>
+        <p class="mt-5 text-xs font-extrabold uppercase tracking-[.18em] text-orange">Начнём знакомство</p>
+        <h2 id="modalTitle" class="mt-2 pr-8 font-display text-2xl font-extrabold">Подберём твой маршрут</h2>
+        <p class="mt-2 text-sm leading-6 text-slate-500">Оставь контакт — команда LinguaBridge подскажет следующий шаг.</p>
+        <form id="leadForm" class="mt-6 space-y-4">
+          <label class="block text-sm font-bold text-slate-700">Язык
+            <select id="leadLanguage" required class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium outline-none transition focus:border-navy focus:ring-2 focus:ring-violet-100"><option value="" disabled>Выбери язык</option><option>Китайский</option><option>Английский</option><option>Арабский</option><option>Русский как иностранный (РКИ)</option><option>Нужна консультация</option></select>
+          </label>
+          <label class="block text-sm font-bold text-slate-700">Формат
+            <select id="leadPlan" required class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium outline-none transition focus:border-navy focus:ring-2 focus:ring-violet-100"><option>Пробный урок</option><option>Марафон — 990 ₽</option><option>Мини-группа — 4 000 ₽ / мес.</option><option>Индивидуально — 8 000 ₽ / мес.</option><option>B2B — корпоративное обучение</option></select>
+          </label>
+          <label class="block text-sm font-bold text-slate-700">Telegram-ник или телефон
+            <input id="leadContact" required minlength="5" autocomplete="tel" placeholder="@username или +7 900 000-00-00" class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-medium outline-none transition placeholder:font-normal placeholder:text-slate-400 focus:border-navy focus:ring-2 focus:ring-violet-100">
+          </label>
+          <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-full bg-orange px-5 py-3.5 font-bold text-white shadow-lg shadow-orange/20 transition hover:bg-orange-600">Оставить заявку <i data-lucide="arrow-right" class="h-4 w-4"></i></button>
+          <p class="text-center text-[11px] leading-5 text-slate-400">Нажимая кнопку, ты соглашаешься на связь по указанному контакту.</p>
+        </form>
+      </div>
+      <div id="successView" class="hidden py-8 text-center">
+        <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-100 text-emerald-600"><i data-lucide="check" class="h-8 w-8"></i></span>
+        <h2 class="mt-6 font-display text-2xl font-extrabold">Заявка принята!</h2>
+        <p class="mx-auto mt-3 max-w-sm text-sm leading-6 text-slate-500">Переходи в наш Telegram-бот или канал, чтобы забрать первый мини-урок. Мы скоро свяжемся с тобой.</p>
+        <a href="#telegram" data-telegram id="successTelegram" class="mt-6 inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3 font-bold text-white transition hover:bg-indigo-900"><i data-lucide="send" class="h-4 w-4"></i>Перейти в Telegram</a>
+        <button id="successClose" class="mt-4 block w-full text-sm font-semibold text-slate-500 hover:text-navy">Вернуться на сайт</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-[60] hidden -translate-x-1/2 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-xl" role="status"></div>
+
+  <script>
+    const languageData = {
+      zh: { emoji: '中', title: 'Китайский язык', sub: 'Заговори увереннее — и читай между строк.', tags: ['Мини-группы 4–6 чел.', 'Подготовка к HSK', 'Культурные разборы'], quote: 'Учимся не только сказать «你好», но и понимать, когда эта фраза уместна.', foot: 'Мини-группы • HSK • культура и контекст' },
+      en: { emoji: 'EN', title: 'Английский язык', sub: 'Для общения, путешествий и следующего карьерного шага.', tags: ['Мини-группы', 'Вечерние разговорные клубы', 'Английский для IT', 'Бизнес-английский', 'Подготовка к IELTS'], quote: 'От уверенного small talk до собеседования на английском — строим трек под твою цель.', foot: 'Карьерные треки • IELTS • разговорная практика' },
+      ar: { emoji: 'ع', title: 'Арабский язык', sub: 'Личный маршрут к языку, культуре и живому общению.', tags: ['Индивидуальные занятия', 'Мини-группы', 'Язык и культурный контекст'], quote: 'Погружаемся в язык бережно и последовательно — с вниманием к твоим личным задачам.', foot: 'Персональный план • практика • культура' },
+      ru: { emoji: 'А', title: 'Русский как иностранный', sub: 'Уверенная учёба, жизнь и общение в новой стране.', tags: ['Для иностранных студентов', 'Подготовка к учёбе в вузе', 'Разговорная практика'], quote: 'Помогаем освоиться: от первых фраз в общежитии до уверенных ответов на семинаре.', foot: 'РКИ • вузы • адаптация и общение' }
+    };
+    const dashboardViews = {
+      schedule: `<div class="flex items-center justify-between"><div><p class="text-xs font-bold uppercase tracking-wider text-slate-400">На этой неделе</p><h3 class="mt-1 font-display text-lg font-extrabold">Тебя ждёт практика</h3></div><span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">2 встречи</span></div>
+        <div class="mt-5 space-y-3">
+          <article class="flex items-center gap-3 rounded-2xl border border-slate-100 p-3.5"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-violet-100 text-navy"><i data-lucide="video" class="h-5 w-5"></i></span><div class="min-w-0 flex-1"><p class="text-sm font-bold">Английский: speaking club</p><p class="mt-1 text-xs text-slate-500">Сегодня, 19:00 • Zoom</p></div><button data-meeting="Zoom" class="rounded-full bg-navy px-3 py-2 text-xs font-bold text-white transition hover:bg-indigo-900">Войти</button></article>
+          <article class="flex items-center gap-3 rounded-2xl border border-slate-100 p-3.5"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-orange-100 text-orange"><i data-lucide="message-circle" class="h-5 w-5"></i></span><div class="min-w-0 flex-1"><p class="text-sm font-bold">Разговорный клуб: путешествия</p><p class="mt-1 text-xs text-slate-500">Чт, 20:00 • Telegram-видео</p></div><button data-meeting="Telegram-видео" class="rounded-full border border-slate-200 px-3 py-2 text-xs font-bold text-ink transition hover:border-navy">Открыть</button></article>
+        </div><div class="mt-5 flex items-center justify-between rounded-xl bg-paper px-4 py-3"><span class="text-xs font-semibold text-slate-500">Следующий урок китайского</span><span class="text-xs font-bold text-navy">Завтра, 18:30</span></div>`,
+      progress: `<div class="flex items-start justify-between"><div><p class="text-xs font-bold uppercase tracking-wider text-slate-400">Твой путь</p><h3 class="mt-1 font-display text-lg font-extrabold">Уже 68% модуля!</h3></div><span class="grid h-10 w-10 place-items-center rounded-xl bg-orange-100 text-orange"><i data-lucide="flame" class="h-5 w-5"></i></span></div>
+        <div class="mt-5"><div class="mb-2 flex justify-between text-xs font-bold"><span>Пройдено тем</span><span class="text-navy">8 из 12</span></div><div class="h-2.5 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-[68%] rounded-full bg-gradient-to-r from-violet-500 to-orange"></div></div></div>
+        <div class="mt-6 grid grid-cols-2 gap-3"><div class="rounded-2xl bg-paper p-4"><span class="text-xs font-semibold text-slate-400">Серия</span><p class="mt-1 font-display text-2xl font-extrabold">7 <span class="text-sm">дней 🔥</span></p></div><div class="rounded-2xl bg-paper p-4"><span class="text-xs font-semibold text-slate-400">Домашки</span><p class="mt-1 font-display text-2xl font-extrabold">5 <span class="text-sm text-slate-500">/ 6</span></p></div></div>
+        <div class="mt-5 rounded-2xl border border-emerald-100 bg-emerald-50/70 p-4"><p class="flex items-center gap-2 text-sm font-bold text-emerald-800"><i data-lucide="badge-check" class="h-4 w-4"></i> Маленькие шаги складываются в большой результат</p><p class="mt-1 text-xs text-emerald-700/80">Ещё одна тема — и ты на финише модуля.</p></div>`,
+      assistant: `<div class="flex items-center gap-3"><span class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-violet-600 to-navy text-white"><i data-lucide="sparkles" class="h-5 w-5"></i></span><div><p class="font-display text-base font-extrabold">Твой AI-помощник</p><p class="text-xs text-slate-500">Видит твой ритм и подсказывает следующий шаг</p></div></div>
+        <div class="mt-5 rounded-2xl bg-violet-50 p-4"><p class="text-sm font-bold text-navy">Совет на сегодня</p><p class="mt-2 text-sm leading-6 text-slate-600">Ты отлично справляешься с аудированием! Попробуй клуб <b>«Кино и сериалы»</b> — там ты сможешь применить новые слова в комфортной обстановке.</p><button data-toast="Подборка клуба готова — увидимся на встрече!" class="mt-3 inline-flex items-center gap-1.5 text-xs font-extrabold text-navy">Посмотреть клубы <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></button></div>
+        <div class="mt-3 flex items-start gap-3 rounded-2xl border border-slate-100 p-4"><i data-lucide="bell-ring" class="mt-0.5 h-4 w-4 shrink-0 text-orange"></i><div><p class="text-sm font-bold">Мягкое напоминание</p><p class="mt-1 text-xs leading-5 text-slate-500">10 минут практики сегодня сохранят твою серию из 7 дней. Ты в деле?</p></div></div>`
+    };
+
+    const modal = document.getElementById('leadModal');
+    const formView = document.getElementById('formView');
+    const successView = document.getElementById('successView');
+    const leadPlan = document.getElementById('leadPlan');
+    const leadLanguage = document.getElementById('leadLanguage');
+    let lastFocusedElement = null;
+    let toastTimer;
+
+    function renderIcons() {
+      if (window.lucide) lucide.createIcons();
+    }
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+    function openModal(plan = 'Пробный урок') {
+      lastFocusedElement = document.activeElement;
+      formView.classList.remove('hidden');
+      successView.classList.add('hidden');
+      document.getElementById('leadForm').reset();
+      const planOptions = {
+        'Марафон': 'Марафон — 990 ₽',
+        'Мини-группа': 'Мини-группа — 4 000 ₽ / мес.',
+        'Индивидуально': 'Индивидуально — 8 000 ₽ / мес.',
+        'B2B': 'B2B — корпоративное обучение'
+      };
+      leadPlan.value = planOptions[plan] || 'Пробный урок';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('modal-open');
+      setTimeout(() => leadLanguage.focus(), 30);
+    }
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('modal-open');
+      if (lastFocusedElement) lastFocusedElement.focus();
+    }
+    function renderLanguage(key) {
+      const data = languageData[key];
+      document.getElementById('languageEmoji').textContent = data.emoji;
+      document.getElementById('languageTitle').textContent = data.title;
+      document.getElementById('languageSub').textContent = data.sub;
+      document.getElementById('languageQuote').textContent = data.quote;
+      document.getElementById('languageFoot').textContent = data.foot;
+      document.getElementById('languageTags').innerHTML = data.tags.map(tag => `<span class="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600">${tag}</span>`).join('');
+      document.querySelectorAll('.tab-button').forEach(button => {
+        const selected = button.dataset.language === key;
+        button.setAttribute('aria-selected', String(selected));
+      });
+      document.getElementById('languagePanel').setAttribute('aria-labelledby', `tab-${key}`);
+    }
+    function renderDashboard(key) {
+      document.getElementById('dashboardContent').innerHTML = dashboardViews[key];
+      document.querySelectorAll('.dash-tab').forEach(button => {
+        const selected = button.dataset.dash === key;
+        button.setAttribute('aria-selected', String(selected));
+        button.classList.toggle('bg-white', selected);
+        button.classList.toggle('text-navy', selected);
+        button.classList.toggle('bg-white/10', !selected);
+        button.classList.toggle('text-white/75', !selected);
+      });
+      renderIcons();
+    }
+    document.addEventListener('click', event => {
+      const openButton = event.target.closest('[data-open-modal]');
+      if (openButton) openModal(openButton.dataset.plan || 'Пробный урок');
+      const langTab = event.target.closest('[data-language]');
+      if (langTab) renderLanguage(langTab.dataset.language);
+      const dashTab = event.target.closest('[data-dash]');
+      if (dashTab) renderDashboard(dashTab.dataset.dash);
+      const telegramLink = event.target.closest('[data-telegram]');
+      if (telegramLink) {
+        event.preventDefault();
+        if (modal.contains(telegramLink)) closeModal();
+        showToast('Это демо: открытый канал и служба заботы подключаются перед запуском.');
+      }
+      const meeting = event.target.closest('[data-meeting]');
+      if (meeting) showToast(`Демо-ссылка ${meeting.dataset.meeting}: подключим перед стартом курса.`);
+      const toastButton = event.target.closest('[data-toast]');
+      if (toastButton) showToast(toastButton.dataset.toast);
+    });
+    document.querySelectorAll('.poll-choice').forEach(button => button.addEventListener('click', () => {
+      const result = document.getElementById('pollResult');
+      const correct = button.dataset.poll === 'праздник';
+      result.textContent = correct ? 'Верно! Белые цветы часто связаны с трауром. Культурный контекст помогает избежать неловкости.' : 'Почти! Белые цветы часто связаны с трауром и прощанием. Контекст — важная часть языка.';
+      result.classList.remove('hidden');
+      document.querySelectorAll('.poll-choice').forEach(choice => choice.classList.toggle('border-emerald-300', choice.dataset.poll === 'праздник'));
+    }));
+    document.getElementById('audioButton').addEventListener('click', () => {
+      const status = document.getElementById('audioStatus');
+      const icon = document.getElementById('audioIcon');
+      const playing = status.textContent.startsWith('Сейчас');
+      status.textContent = playing ? 'Английский • 08:32' : 'Сейчас играет • демо';
+      icon.innerHTML = playing ? '<i data-lucide="play" class="h-4 w-4 fill-current"></i>' : '<i data-lucide="pause" class="h-4 w-4 fill-current"></i>';
+      renderIcons();
+    });
+    document.getElementById('menuToggle').addEventListener('click', event => {
+      const menu = document.getElementById('mobileMenu');
+      const opening = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !opening);
+      event.currentTarget.setAttribute('aria-expanded', String(opening));
+    });
+    document.querySelectorAll('#mobileMenu a').forEach(link => link.addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.add('hidden');
+      document.getElementById('menuToggle').setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    document.getElementById('successClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+      if (event.key === 'Tab' && !modal.classList.contains('hidden')) {
+        const focusable = [...modal.querySelectorAll('button, input, select, a[href]')].filter(el => !el.disabled && el.offsetParent !== null);
+        if (focusable.length && event.shiftKey && document.activeElement === focusable[0]) {
+          event.preventDefault(); focusable[focusable.length - 1].focus();
+        } else if (focusable.length && !event.shiftKey && document.activeElement === focusable[focusable.length - 1]) {
+          event.preventDefault(); focusable[0].focus();
+        }
+      }
+    });
+    document.getElementById('leadForm').addEventListener('submit', event => {
+      event.preventDefault();
+      if (!event.currentTarget.reportValidity()) return;
+      formView.classList.add('hidden');
+      successView.classList.remove('hidden');
+      renderIcons();
+      document.getElementById('successClose').focus();
+    });
+    function updateCalculator() {
+      const amount = Number(document.getElementById('calcPlan').value);
+      const months = Number(document.getElementById('calcMonths').value);
+      document.getElementById('calcTotal').textContent = `${(amount * months).toLocaleString('ru-RU')} ₽`;
+    }
+    document.getElementById('calcPlan').addEventListener('change', updateCalculator);
+    document.getElementById('calcMonths').addEventListener('change', updateCalculator);
+    renderLanguage('zh');
+    renderDashboard('schedule');
+    renderIcons();
+  </script>
+</body>
+</html>
